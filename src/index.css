@@ -22,6 +22,23 @@
     @apply font-heading font-black uppercase tracking-tightest;
   }
 
+  /* Fluid typography utilities */
+  .text-fluid-hero {
+    font-size: clamp(3.5rem, 12vw, 12rem);
+  }
+
+  .text-fluid-h2 {
+    font-size: clamp(2.5rem, 8vw, 6rem);
+  }
+
+  .text-fluid-h3 {
+    font-size: clamp(2rem, 6vw, 4rem);
+  }
+
+  .text-fluid-body {
+    font-size: clamp(1.25rem, 3vw, 2rem);
+  }
+
   .text-glow-blue {
     text-shadow: 0 0 30px rgba(0, 112, 243, 0.5);
   }
@@ -35,7 +52,7 @@
   }
 
   .section-fullscreen {
-    @apply min-h-screen flex flex-col items-center justify-center px-8 text-center sticky top-0 overflow-hidden;
+    @apply min-h-screen flex flex-col items-center justify-center px-6 md:px-8 text-center sticky top-0 overflow-hidden;
   }
 }
 

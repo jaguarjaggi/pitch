@@ -1,64 +1,54 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 
-const EvolutionBlock = ({ title, sub, delay, active }) => (
-    <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        transition={{ delay, duration: 1, ease: [0.16, 1, 0.3, 1] }}
-        className={`p-12 glass rounded-[32px] flex flex-col items-center text-center gap-6 relative transition-all duration-700 ${active ? 'ring-2 ring-electric-blue/50' : ''}`}
-    >
-        <div className="text-[10px] tracking-[0.5em] uppercase text-white/30 mb-2">Phase</div>
-        <h3 className="text-3xl font-black uppercase tracking-tightest">{title}</h3>
-        <p className="text-sm text-white/40 font-light leading-relaxed max-w-[200px]">{sub}</p>
-        {active && <div className="absolute top-4 right-4 w-2 h-2 rounded-full bg-electric-blue animate-pulse" />}
-    </motion.div>
-);
-
 export const Shift = () => {
+    const containerRef = useRef(null);
+    const { scrollYProgress } = useScroll({
+        target: containerRef,
+        offset: ["start start", "end end"]
+    });
+
+    const titleOpacity = useTransform(scrollYProgress, [0, 0.2, 0.4], [0, 1, 0]);
+    const contentOpacity = useTransform(scrollYProgress, [0.4, 0.6, 0.8], [0, 1, 0]);
+    const finalOpacity = useTransform(scrollYProgress, [0.8, 0.95], [0, 1]);
+
+    const screens = [
+        'LED video walls.',
+        'Mall displays.',
+        'Airport panels.',
+        'Smart city screens.'
+    ];
+
     return (
-        <section className="min-h-screen bg-black py-32 px-6 flex flex-col items-center justify-center relative overflow-hidden">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,112,243,0.05)_0%,transparent_70%)]" />
+        <section ref={containerRef} className="h-[300vh] bg-black relative">
+            <div className="sticky top-0 h-screen flex flex-col items-center justify-center px-6 md:px-8 text-center overflow-hidden">
 
-            <div className="max-w-7xl mx-auto w-full relative z-10">
-                <div className="text-center mb-32 space-y-6">
-                    <motion.h2
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        className="heading-bold text-[6vw] md:text-[100px] leading-tight"
-                    >
-                        Static boards <br /> <span className="text-white/20">became digital.</span>
-                    </motion.h2>
-                    <p className="text-lg md:text-xl text-white/40 font-light italic">The hardware evolved. The process did not.</p>
-                </div>
+                <motion.div style={{ opacity: titleOpacity }} className="absolute inset-0 flex flex-col items-center justify-center px-6">
+                    <h2 className="heading-bold text-[14vw] md:text-[10vw] lg:text-[8vw] leading-none">
+                        THE SHIFT.
+                    </h2>
+                    <p className="mt-6 text-base md:text-xl lg:text-2xl text-white/80 uppercase tracking-widest font-black italic px-4">
+                        Static hoardings became digital screens.
+                    </p>
+                </motion.div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <EvolutionBlock
-                        title="Static"
-                        sub="Manual mounting. Weeks to update. No data."
-                        delay={0.1}
-                    />
-                    <EvolutionBlock
-                        title="Digital"
-                        sub="LED screens. USB stick updates. Offline systems."
-                        delay={0.2}
-                    />
-                    <EvolutionBlock
-                        title="Connected"
-                        sub="Live streaming. Remote control. Basic analytics."
-                        delay={0.3}
-                        active
-                    />
-                    <EvolutionBlock
-                        title="Smart"
-                        sub="AI optimization. Dynamic triggers. Full programmatic."
-                        delay={0.4}
-                    />
-                </div>
+                <motion.div style={{ opacity: contentOpacity }} className="absolute inset-0 flex flex-col items-center justify-center gap-6 md:gap-10">
+                    {screens.map((text, i) => (
+                        <h3 key={i} className="heading-bold text-xl md:text-4xl lg:text-5xl text-white/70 uppercase tracking-tighter">
+                            {text}
+                        </h3>
+                    ))}
+                </motion.div>
+
+                <motion.div style={{ opacity: finalOpacity }} className="absolute inset-0 flex flex-col items-center justify-center gap-6 px-6">
+                    <h2 className="heading-bold text-[8vw] md:text-[6vw] lg:text-[5vw] leading-tight">
+                        The hardware <br /> <span className="text-neon-green text-glow-green italic">became digital.</span>
+                    </h2>
+                    <h2 className="heading-bold text-[8vw] md:text-[6vw] lg:text-[5vw] leading-tight text-white/50 uppercase">
+                        The system did not.
+                    </h2>
+                </motion.div>
             </div>
-
-            {/* Background decoration */}
-            <div className="absolute -bottom-1/4 -right-1/4 w-full h-full bg-electric-blue/5 blur-[120px] rounded-full" />
         </section>
     );
 };

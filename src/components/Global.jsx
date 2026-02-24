@@ -5,50 +5,44 @@ export const Global = () => {
     const containerRef = useRef(null);
     const { scrollYProgress } = useScroll({
         target: containerRef,
-        offset: ["start end", "end start"]
+        offset: ["start start", "end end"]
     });
 
-    const opacity = useTransform(scrollYProgress, [0.1, 0.3, 0.7, 0.9], [0, 1, 1, 0]);
+    const titleOpacity = useTransform(scrollYProgress, [0, 0.1, 0.3], [0, 1, 0]);
+    const contentOpacity = useTransform(scrollYProgress, [0.3, 0.5, 0.8], [0, 1, 0]);
+    const finalOpacity = useTransform(scrollYProgress, [0.8, 0.95], [0, 1]);
+
+    const protocol = ['Connect.', 'Measure.', 'Automate.', 'Optimize.'];
 
     return (
-        <section ref={containerRef} className="h-[200vh] bg-black relative">
-            <div className="sticky top-0 h-screen flex flex-col items-center justify-center px-8 text-center overflow-hidden">
-                <motion.div
-                    style={{ opacity }}
-                    className="max-w-7xl mx-auto space-y-24 w-full"
-                >
-                    <div className="space-y-6">
-                        <h2 className="heading-bold text-[8vw] md:text-[100px] leading-tight">
-                            This is not <br /> <span className="text-white/20 italic">just India.</span>
-                        </h2>
-                        <p className="text-3xl md:text-4xl font-black uppercase tracking-widest text-white/20 italic">Global connectivity, asset-light scale.</p>
-                    </div>
+        <section ref={containerRef} className="h-[400vh] bg-black relative">
+            <div className="sticky top-0 h-screen flex flex-col items-center justify-center px-6 md:px-8 text-center overflow-hidden">
 
-                    <div className="flex flex-col md:flex-row justify-center gap-12 md:gap-24 py-16 border-y border-white/5">
-                        {[
-                            'Pure Software',
-                            'Zero Hardware Ownership',
-                            'Infinite Scalability',
-                            'Global Protocol'
-                        ].map((text, i) => (
-                            <motion.div
-                                key={i}
-                                initial={{ opacity: 0, y: 10 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                transition={{ delay: 0.5 + i * 0.1 }}
-                                className="text-2xl md:text-3xl font-black uppercase tracking-tightest text-white/40 hover:text-white transition-colors"
-                            >
-                                {text}
-                            </motion.div>
-                        ))}
-                    </div>
+                <motion.div style={{ opacity: titleOpacity }} className="absolute inset-0 flex flex-col items-center justify-center px-6">
+                    <h2 className="heading-bold text-[11vw] md:text-[9vw] lg:text-[7vw] leading-none">
+                        GLOBAL <br /> OPPORTUNITY.
+                    </h2>
+                    <p className="mt-6 text-sm md:text-xl lg:text-2xl text-white/80 uppercase tracking-widest font-black italic px-4 max-w-xl">
+                        Screens are going digital worldwide. The fragmentation exists everywhere.
+                    </p>
+                </motion.div>
 
-                    <div className="relative">
-                        <h3 className="heading-bold text-5xl md:text-[120px] leading-none text-white italic">
-                            India is the start. <br />
-                            <span className="text-white/10 uppercase not-italic tracking-tighter">The protocol is global.</span>
+                <motion.div style={{ opacity: contentOpacity }} className="absolute inset-0 flex flex-col items-center justify-center gap-6 md:gap-10 px-6">
+                    <p className="text-sm md:text-lg font-black uppercase tracking-[0.3em] text-white/60 italic mb-2">The same model applies globally:</p>
+                    {protocol.map((text, i) => (
+                        <h3 key={i} className={`heading-bold text-2xl md:text-5xl lg:text-6xl ${i === 3 ? 'text-neon-green text-glow-green' : 'text-white/70'} uppercase tracking-tighter`}>
+                            {text}
                         </h3>
-                    </div>
+                    ))}
+                </motion.div>
+
+                <motion.div style={{ opacity: finalOpacity }} className="absolute inset-0 flex flex-col items-center justify-center gap-6 px-6">
+                    <h2 className="heading-bold text-[8vw] md:text-[6vw] lg:text-[5vw] leading-tight">
+                        India is <span className="text-white/60 italic">the start.</span>
+                    </h2>
+                    <h2 className="heading-bold text-[8vw] md:text-[6vw] lg:text-[5vw] leading-tight text-electric-blue text-glow-blue italic">
+                        The protocol is global.
+                    </h2>
                 </motion.div>
             </div>
         </section>

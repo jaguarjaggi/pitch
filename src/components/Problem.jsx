@@ -5,50 +5,55 @@ export const Problem = () => {
     const containerRef = useRef(null);
     const { scrollYProgress } = useScroll({
         target: containerRef,
-        offset: ["start end", "end start"]
+        offset: ["start start", "end end"]
     });
 
-    const opacity = useTransform(scrollYProgress, [0.1, 0.3, 0.7, 0.9], [0, 1, 1, 0]);
+    const titleOpacity = useTransform(scrollYProgress, [0, 0.1, 0.25], [0, 1, 0]);
+    const listOpacity = useTransform(scrollYProgress, [0.25, 0.4, 0.8], [0, 1, 0]);
+    const finalOpacity = useTransform(scrollYProgress, [0.8, 0.95], [0, 1]);
+
+    const painPoints = [
+        "Owned locally.",
+        "Managed manually.",
+        "Sold via phone calls.",
+        "Controlled by agencies.",
+        "Inventory gets blocked.",
+        "Pricing lacks transparency.",
+        "Small brands get limited access."
+    ];
 
     return (
-        <section ref={containerRef} className="h-[200vh] bg-black relative">
-            <div className="sticky top-0 h-screen flex flex-col items-center justify-center px-8 text-center overflow-hidden">
-                <motion.div
-                    style={{ opacity }}
-                    className="max-w-7xl mx-auto space-y-16"
-                >
-                    <h2 className="heading-bold text-[8vw] md:text-[100px] leading-[0.85] text-white">
-                        Digital screens. <br />
-                        <span className="text-white/20 italic">Manual process.</span>
+        <section ref={containerRef} className="h-[400vh] bg-black relative">
+            <div className="sticky top-0 h-screen flex flex-col items-center justify-center px-6 md:px-8 text-center overflow-hidden">
+
+                <motion.div style={{ opacity: titleOpacity }} className="absolute inset-0 flex flex-col items-center justify-center px-6">
+                    <h2 className="heading-bold text-[12vw] md:text-[10vw] lg:text-[8vw] leading-none">
+                        THE REAL <br /> PROBLEM.
                     </h2>
+                    <p className="mt-6 text-base md:text-xl lg:text-2xl text-white/80 uppercase tracking-widest font-black italic px-4">
+                        The outdoor market is fragmented.
+                    </p>
+                </motion.div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-24 gap-y-8 max-w-5xl mx-auto text-left py-16 border-y border-white/5">
-                        {[
-                            "The market is fragmented.",
-                            "Owned locally. Sold manually.",
-                            "Inventory sold via phone calls.",
-                            "Agencies block bulk space.",
-                            "Pricing remains unclear.",
-                            "Small brands lack access."
-                        ].map((line, i) => (
-                            <motion.div
-                                key={i}
-                                initial={{ opacity: 0, x: -20 }}
-                                whileInView={{ opacity: 1, x: 0 }}
-                                transition={{ delay: 0.1 * i }}
-                                className="flex items-center gap-6"
-                            >
-                                <div className="w-2 h-2 rounded-full bg-electric-blue shadow-[0_0_10px_#0070f3]" />
-                                <p className="text-2xl md:text-3xl font-black uppercase tracking-tightest text-white/40">
-                                    {line}
-                                </p>
-                            </motion.div>
-                        ))}
-                    </div>
+                <motion.div style={{ opacity: listOpacity }} className="absolute inset-0 flex flex-col items-center justify-center gap-4 md:gap-8 px-6">
+                    <p className="text-sm md:text-lg font-black uppercase tracking-[0.3em] text-white/60 mb-2">Screens are:</p>
+                    {painPoints.map((text, i) => (
+                        <motion.h3
+                            key={i}
+                            initial={{ opacity: 0, x: -20 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            transition={{ delay: 0.1 * i }}
+                            className="heading-bold text-lg md:text-3xl lg:text-4xl text-white/70 hover:text-white transition-colors"
+                        >
+                            {text}
+                        </motion.h3>
+                    ))}
+                </motion.div>
 
-                    <p className="text-3xl md:text-5xl font-black uppercase italic tracking-tighter leading-tight">
-                        Outdoor is <span className="text-white/20">digital in hardware</span> <br />
-                        but not <span className="text-white text-glow-blue">digital in process.</span>
+                <motion.div style={{ opacity: finalOpacity }} className="absolute inset-0 flex flex-col items-center justify-center px-6">
+                    <p className="heading-bold text-[7vw] md:text-[5vw] lg:text-[4vw] leading-tight">
+                        Outdoor is digital in hardware — <br />
+                        but <span className="text-electric-blue text-glow-blue italic">manual in process.</span>
                     </p>
                 </motion.div>
             </div>

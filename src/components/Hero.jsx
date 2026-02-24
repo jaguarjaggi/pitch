@@ -8,64 +8,41 @@ export const Hero = () => {
         offset: ["start start", "end start"]
     });
 
-    const text1Opacity = useTransform(scrollYProgress, [0, 0.4, 0.5], [1, 1, 0]);
-    const text1Scale = useTransform(scrollYProgress, [0, 0.4], [1, 0.95]);
-
-    const text2Opacity = useTransform(scrollYProgress, [0.5, 0.6, 0.9, 1], [0, 1, 1, 0]);
-    const text2Scale = useTransform(scrollYProgress, [0.5, 0.7], [1.1, 1]);
+    const titleOpacity = useTransform(scrollYProgress, [0, 0.4, 0.5], [1, 1, 0]);
+    const titleScale = useTransform(scrollYProgress, [0, 0.4], [1, 0.9]);
 
     return (
-        <div ref={containerRef} className="h-[250vh] relative bg-black">
-            {/* Logo Overlay */}
+        <div ref={containerRef} className="h-[200vh] relative bg-black">
+            {/* Logo */}
             <motion.div
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="fixed top-12 left-1/2 -translate-x-1/2 z-50 mix-blend-difference"
+                className="fixed top-6 md:top-10 left-1/2 -translate-x-1/2 z-50 mix-blend-difference"
             >
-                <img src="/logo.png" alt="Pixelspot Logo" className="h-10 md:h-12 w-auto invert" />
+                <img src="/logo.png" alt="Pixelspot" className="h-6 md:h-10 w-auto invert" />
             </motion.div>
 
-            {/* Content 1 */}
-            <div className="sticky top-0 h-screen flex flex-col items-center justify-center px-6">
+            <div className="sticky top-0 h-screen flex flex-col items-center justify-center px-6 md:px-8">
                 <motion.div
-                    style={{ opacity: text1Opacity, scale: text1Scale }}
-                    className="text-center"
+                    style={{ opacity: titleOpacity, scale: titleScale }}
+                    className="text-center w-full"
                 >
                     <motion.h1
                         initial={{ opacity: 0, y: 40 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
-                        className="heading-bold text-[12vw] leading-[0.8] text-white"
+                        className="heading-bold text-[14vw] md:text-[12vw] lg:text-[10vw] leading-[0.85] text-white"
                     >
-                        Outdoor ads <br /> was always <br /> <span className="text-white/20 italic">powerful.</span>
+                        Pixelspot
                     </motion.h1>
-                </motion.div>
-            </div>
-
-            {/* Content 2 */}
-            <div className="sticky top-0 h-screen flex flex-col items-center justify-center px-6 -mt-screen pointer-events-none">
-                <motion.div
-                    style={{ opacity: text2Opacity, scale: text2Scale }}
-                    className="text-center w-full"
-                >
-                    <h1 className="heading-bold text-[10vw] text-white leading-[0.8]">
-                        Now it's <br /> becoming <br /> <span className="text-electric-blue text-glow-blue">programmable.</span>
-                    </h1>
-                    <motion.div
-                        className="mt-16 flex flex-col items-center space-y-8"
+                    <motion.p
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 0.8, duration: 1.5 }}
+                        className="mt-6 md:mt-8 text-base md:text-xl lg:text-2xl text-white/80 font-light tracking-[0.15em] md:tracking-[0.2em] uppercase italic px-4"
                     >
-                        <p className="text-2xl md:text-3xl text-white/40 font-light tracking-wide max-w-3xl italic">
-                            Pixelspot connects and automates <br /> digital outdoor screens.
-                        </p>
-                        <a
-                            href="https://connect.pixelspot.in"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="bg-white text-black px-12 py-6 rounded-full text-sm font-black tracking-[0.3em] uppercase hover:bg-electric-blue hover:text-white transition-all duration-300 transform hover:scale-105 pointer-events-auto shadow-[0_40px_100px_rgba(255,255,255,0.1)] inline-block"
-                        >
-                            Check Screens
-                        </a>
-                    </motion.div>
+                        Making Outdoor Ads Work Like Digital Ads
+                    </motion.p>
                 </motion.div>
             </div>
 
@@ -73,10 +50,10 @@ export const Hero = () => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 2 }}
-                className="fixed bottom-12 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-4"
+                className="fixed bottom-6 md:bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-3"
             >
-                <div className="w-px h-16 bg-gradient-to-b from-white/20 to-transparent" />
-                <span className="text-[10px] uppercase tracking-[0.5em] text-white/20 font-bold">Scroll Down</span>
+                <div className="w-px h-10 md:h-14 bg-gradient-to-b from-white/40 to-transparent" />
+                <span className="text-[8px] md:text-[10px] uppercase tracking-[0.5em] text-white/50 font-bold">Scroll</span>
             </motion.div>
         </div>
     );
